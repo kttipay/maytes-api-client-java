@@ -61,7 +61,7 @@ public class CheckoutFriend {
 
   public static final String SERIALIZED_NAME_MOBILE = "mobile";
   @SerializedName(SERIALIZED_NAME_MOBILE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String mobile;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
@@ -101,21 +101,21 @@ public class CheckoutFriend {
   }
 
 
-  public CheckoutFriend mobile(@javax.annotation.Nonnull String mobile) {
+  public CheckoutFriend mobile(@javax.annotation.Nullable String mobile) {
     this.mobile = mobile;
     return this;
   }
 
   /**
-   * E.164, e.g. +61412345678
+   * Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
    * @return mobile
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getMobile() {
     return mobile;
   }
 
-  public void setMobile(@javax.annotation.Nonnull String mobile) {
+  public void setMobile(@javax.annotation.Nullable String mobile) {
     this.mobile = mobile;
   }
 
@@ -249,7 +249,7 @@ public class CheckoutFriend {
     openapiFields = new HashSet<String>(Arrays.asList("name", "mobile", "email", "amount", "items"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "mobile"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
   }
 
   /**
@@ -283,7 +283,7 @@ public class CheckoutFriend {
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
-      if (!jsonObj.get("mobile").isJsonPrimitive()) {
+      if ((jsonObj.get("mobile") != null && !jsonObj.get("mobile").isJsonNull()) && !jsonObj.get("mobile").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mobile` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mobile").toString()));
       }
       if ((jsonObj.get("email") != null && !jsonObj.get("email").isJsonNull()) && !jsonObj.get("email").isJsonPrimitive()) {

@@ -66,6 +66,11 @@ public class CheckoutCreated {
   @javax.annotation.Nonnull
   private String checkoutUrl;
 
+  public static final String SERIALIZED_NAME_REFUND_URL = "refund_url";
+  @SerializedName(SERIALIZED_NAME_REFUND_URL)
+  @javax.annotation.Nonnull
+  private String refundUrl;
+
   public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
   @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
   @javax.annotation.Nullable
@@ -131,6 +136,25 @@ public class CheckoutCreated {
   }
 
 
+  public CheckoutCreated refundUrl(@javax.annotation.Nonnull String refundUrl) {
+    this.refundUrl = refundUrl;
+    return this;
+  }
+
+  /**
+   * The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal.
+   * @return refundUrl
+   */
+  @javax.annotation.Nonnull
+  public String getRefundUrl() {
+    return refundUrl;
+  }
+
+  public void setRefundUrl(@javax.annotation.Nonnull String refundUrl) {
+    this.refundUrl = refundUrl;
+  }
+
+
   public CheckoutCreated expiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
     this.expiresAt = expiresAt;
     return this;
@@ -163,12 +187,13 @@ public class CheckoutCreated {
     return Objects.equals(this.checkoutUuid, checkoutCreated.checkoutUuid) &&
         Objects.equals(this.status, checkoutCreated.status) &&
         Objects.equals(this.checkoutUrl, checkoutCreated.checkoutUrl) &&
+        Objects.equals(this.refundUrl, checkoutCreated.refundUrl) &&
         Objects.equals(this.expiresAt, checkoutCreated.expiresAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkoutUuid, status, checkoutUrl, expiresAt);
+    return Objects.hash(checkoutUuid, status, checkoutUrl, refundUrl, expiresAt);
   }
 
   @Override
@@ -178,6 +203,7 @@ public class CheckoutCreated {
     sb.append("    checkoutUuid: ").append(toIndentedString(checkoutUuid)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    checkoutUrl: ").append(toIndentedString(checkoutUrl)).append("\n");
+    sb.append("    refundUrl: ").append(toIndentedString(refundUrl)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -197,10 +223,10 @@ public class CheckoutCreated {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("checkout_uuid", "status", "checkout_url", "expires_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("checkout_uuid", "status", "checkout_url", "refund_url", "expires_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("checkout_uuid", "status", "checkout_url", "expires_at"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("checkout_uuid", "status", "checkout_url", "refund_url", "expires_at"));
   }
 
   /**
@@ -239,6 +265,9 @@ public class CheckoutCreated {
       }
       if (!jsonObj.get("checkout_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `checkout_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("checkout_url").toString()));
+      }
+      if (!jsonObj.get("refund_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `refund_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("refund_url").toString()));
       }
   }
 

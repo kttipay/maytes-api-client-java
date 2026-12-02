@@ -80,6 +80,14 @@ public class CheckoutTest {
     }
 
     /**
+     * Test the property 'refundUrl'
+     */
+    @Test
+    public void refundUrlTest() {
+        // TODO: test refundUrl
+    }
+
+    /**
      * Test the property 'merchantExpiresAt'
      */
     @Test

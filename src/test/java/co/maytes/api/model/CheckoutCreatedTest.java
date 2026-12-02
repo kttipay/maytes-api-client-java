@@ -63,6 +63,14 @@ public class CheckoutCreatedTest {
     }
 
     /**
+     * Test the property 'refundUrl'
+     */
+    @Test
+    public void refundUrlTest() {
+        // TODO: test refundUrl
+    }
+
+    /**
      * Test the property 'expiresAt'
      */
     @Test
