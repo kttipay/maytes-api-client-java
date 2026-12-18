@@ -163,6 +163,14 @@ public class CreateCheckoutRequestTest {
     }
 
     /**
+     * Test the property 'siteReference'
+     */
+    @Test
+    public void siteReferenceTest() {
+        // TODO: test siteReference
+    }
+
+    /**
      * Test the property 'friends'
      */
     @Test

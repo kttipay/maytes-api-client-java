@@ -46,11 +46,17 @@ import co.maytes.api.model.GetCheckout422Response;
 import co.maytes.api.model.GetCheckoutResponse;
 import co.maytes.api.model.GetSettlementResponse;
 import co.maytes.api.model.HealthResponse;
+import co.maytes.api.model.ListCheckoutPaymentsResponse;
+import co.maytes.api.model.ListCheckoutRefundsResponse;
 import co.maytes.api.model.ListSettlementsResponse;
 import co.maytes.api.model.OAuthTokenRequest;
 import co.maytes.api.model.OAuthTokenResponse;
 import co.maytes.api.model.RefundCheckout402Response;
 import co.maytes.api.model.RefundCheckout409Response;
+import co.maytes.api.model.RefundCheckoutPayment404Response;
+import co.maytes.api.model.RefundCheckoutPayment422Response;
+import co.maytes.api.model.RefundCheckoutPaymentRequest;
+import co.maytes.api.model.RefundCheckoutPaymentResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -1079,6 +1085,276 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for listCheckoutPayments
+     * @param checkoutUuid  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listCheckoutPaymentsCall(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/merchant/v1/checkouts/{checkoutUuid}/payments"
+            .replace("{" + "checkoutUuid" + "}", localVarApiClient.escapeString(checkoutUuid.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCheckoutPaymentsValidateBeforeCall(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'checkoutUuid' is set
+        if (checkoutUuid == null) {
+            throw new ApiException("Missing the required parameter 'checkoutUuid' when calling listCheckoutPayments(Async)");
+        }
+
+        return listCheckoutPaymentsCall(checkoutUuid, _callback);
+
+    }
+
+    /**
+     * List a checkout&#39;s payments
+     * Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+     * @param checkoutUuid  (required)
+     * @return ListCheckoutPaymentsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListCheckoutPaymentsResponse listCheckoutPayments(@javax.annotation.Nonnull String checkoutUuid) throws ApiException {
+        ApiResponse<ListCheckoutPaymentsResponse> localVarResp = listCheckoutPaymentsWithHttpInfo(checkoutUuid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List a checkout&#39;s payments
+     * Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+     * @param checkoutUuid  (required)
+     * @return ApiResponse&lt;ListCheckoutPaymentsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListCheckoutPaymentsResponse> listCheckoutPaymentsWithHttpInfo(@javax.annotation.Nonnull String checkoutUuid) throws ApiException {
+        okhttp3.Call localVarCall = listCheckoutPaymentsValidateBeforeCall(checkoutUuid, null);
+        Type localVarReturnType = new TypeToken<ListCheckoutPaymentsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List a checkout&#39;s payments (asynchronously)
+     * Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+     * @param checkoutUuid  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listCheckoutPaymentsAsync(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback<ListCheckoutPaymentsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCheckoutPaymentsValidateBeforeCall(checkoutUuid, _callback);
+        Type localVarReturnType = new TypeToken<ListCheckoutPaymentsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for listCheckoutRefunds
+     * @param checkoutUuid  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listCheckoutRefundsCall(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/merchant/v1/checkouts/{checkoutUuid}/refunds"
+            .replace("{" + "checkoutUuid" + "}", localVarApiClient.escapeString(checkoutUuid.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCheckoutRefundsValidateBeforeCall(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'checkoutUuid' is set
+        if (checkoutUuid == null) {
+            throw new ApiException("Missing the required parameter 'checkoutUuid' when calling listCheckoutRefunds(Async)");
+        }
+
+        return listCheckoutRefundsCall(checkoutUuid, _callback);
+
+    }
+
+    /**
+     * List a checkout&#39;s refunds
+     * Every refund of the checkout, newest first, however it was started.
+     * @param checkoutUuid  (required)
+     * @return ListCheckoutRefundsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListCheckoutRefundsResponse listCheckoutRefunds(@javax.annotation.Nonnull String checkoutUuid) throws ApiException {
+        ApiResponse<ListCheckoutRefundsResponse> localVarResp = listCheckoutRefundsWithHttpInfo(checkoutUuid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List a checkout&#39;s refunds
+     * Every refund of the checkout, newest first, however it was started.
+     * @param checkoutUuid  (required)
+     * @return ApiResponse&lt;ListCheckoutRefundsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListCheckoutRefundsResponse> listCheckoutRefundsWithHttpInfo(@javax.annotation.Nonnull String checkoutUuid) throws ApiException {
+        okhttp3.Call localVarCall = listCheckoutRefundsValidateBeforeCall(checkoutUuid, null);
+        Type localVarReturnType = new TypeToken<ListCheckoutRefundsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List a checkout&#39;s refunds (asynchronously)
+     * Every refund of the checkout, newest first, however it was started.
+     * @param checkoutUuid  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listCheckoutRefundsAsync(@javax.annotation.Nonnull String checkoutUuid, final ApiCallback<ListCheckoutRefundsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCheckoutRefundsValidateBeforeCall(checkoutUuid, _callback);
+        Type localVarReturnType = new TypeToken<ListCheckoutRefundsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for listSettlements
      * @param offset Pagination offset (default 0) (optional)
      * @param limit Max records to return (default 50, max 200) (optional)
@@ -1402,6 +1678,169 @@ public class DefaultApi {
 
         okhttp3.Call localVarCall = refundCheckoutValidateBeforeCall(checkoutUuid, createRefundRequest, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for refundCheckoutPayment
+     * @param checkoutUuid  (required)
+     * @param paymentUuid  (required)
+     * @param refundCheckoutPaymentRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call refundCheckoutPaymentCall(@javax.annotation.Nonnull String checkoutUuid, @javax.annotation.Nonnull String paymentUuid, @javax.annotation.Nonnull RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = refundCheckoutPaymentRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds"
+            .replace("{" + "checkoutUuid" + "}", localVarApiClient.escapeString(checkoutUuid.toString()))
+            .replace("{" + "paymentUuid" + "}", localVarApiClient.escapeString(paymentUuid.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call refundCheckoutPaymentValidateBeforeCall(@javax.annotation.Nonnull String checkoutUuid, @javax.annotation.Nonnull String paymentUuid, @javax.annotation.Nonnull RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'checkoutUuid' is set
+        if (checkoutUuid == null) {
+            throw new ApiException("Missing the required parameter 'checkoutUuid' when calling refundCheckoutPayment(Async)");
+        }
+
+        // verify the required parameter 'paymentUuid' is set
+        if (paymentUuid == null) {
+            throw new ApiException("Missing the required parameter 'paymentUuid' when calling refundCheckoutPayment(Async)");
+        }
+
+        // verify the required parameter 'refundCheckoutPaymentRequest' is set
+        if (refundCheckoutPaymentRequest == null) {
+            throw new ApiException("Missing the required parameter 'refundCheckoutPaymentRequest' when calling refundCheckoutPayment(Async)");
+        }
+
+        return refundCheckoutPaymentCall(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest, _callback);
+
+    }
+
+    /**
+     * Refund one payment of a checkout
+     * Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * @param checkoutUuid  (required)
+     * @param paymentUuid  (required)
+     * @param refundCheckoutPaymentRequest  (required)
+     * @return RefundCheckoutPaymentResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public RefundCheckoutPaymentResponse refundCheckoutPayment(@javax.annotation.Nonnull String checkoutUuid, @javax.annotation.Nonnull String paymentUuid, @javax.annotation.Nonnull RefundCheckoutPaymentRequest refundCheckoutPaymentRequest) throws ApiException {
+        ApiResponse<RefundCheckoutPaymentResponse> localVarResp = refundCheckoutPaymentWithHttpInfo(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Refund one payment of a checkout
+     * Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * @param checkoutUuid  (required)
+     * @param paymentUuid  (required)
+     * @param refundCheckoutPaymentRequest  (required)
+     * @return ApiResponse&lt;RefundCheckoutPaymentResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RefundCheckoutPaymentResponse> refundCheckoutPaymentWithHttpInfo(@javax.annotation.Nonnull String checkoutUuid, @javax.annotation.Nonnull String paymentUuid, @javax.annotation.Nonnull RefundCheckoutPaymentRequest refundCheckoutPaymentRequest) throws ApiException {
+        okhttp3.Call localVarCall = refundCheckoutPaymentValidateBeforeCall(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest, null);
+        Type localVarReturnType = new TypeToken<RefundCheckoutPaymentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Refund one payment of a checkout (asynchronously)
+     * Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     * @param checkoutUuid  (required)
+     * @param paymentUuid  (required)
+     * @param refundCheckoutPaymentRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call refundCheckoutPaymentAsync(@javax.annotation.Nonnull String checkoutUuid, @javax.annotation.Nonnull String paymentUuid, @javax.annotation.Nonnull RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, final ApiCallback<RefundCheckoutPaymentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = refundCheckoutPaymentValidateBeforeCall(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest, _callback);
+        Type localVarReturnType = new TypeToken<RefundCheckoutPaymentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 }

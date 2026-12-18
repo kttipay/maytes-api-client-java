@@ -14,6 +14,7 @@
 package co.maytes.api.model;
 
 import java.util.Objects;
+import co.maytes.api.model.CheckoutSite;
 import co.maytes.api.model.Fee;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -111,6 +112,11 @@ public class Checkout {
   @SerializedName(SERIALIZED_NAME_CURRENCY)
   @javax.annotation.Nonnull
   private String currency;
+
+  public static final String SERIALIZED_NAME_SITE = "site";
+  @SerializedName(SERIALIZED_NAME_SITE)
+  @javax.annotation.Nullable
+  private CheckoutSite site;
 
   public static final String SERIALIZED_NAME_SERVICE_FEE = "service_fee";
   @SerializedName(SERIALIZED_NAME_SERVICE_FEE)
@@ -373,6 +379,25 @@ public class Checkout {
   }
 
 
+  public Checkout site(@javax.annotation.Nullable CheckoutSite site) {
+    this.site = site;
+    return this;
+  }
+
+  /**
+   * The site this checkout is for, or null when it names none.
+   * @return site
+   */
+  @javax.annotation.Nullable
+  public CheckoutSite getSite() {
+    return site;
+  }
+
+  public void setSite(@javax.annotation.Nullable CheckoutSite site) {
+    this.site = site;
+  }
+
+
   public Checkout serviceFee(@javax.annotation.Nonnull Fee serviceFee) {
     this.serviceFee = serviceFee;
     return this;
@@ -513,6 +538,7 @@ public class Checkout {
         Objects.equals(this.cancelUrl, checkout.cancelUrl) &&
         Objects.equals(this.amount, checkout.amount) &&
         Objects.equals(this.currency, checkout.currency) &&
+        Objects.equals(this.site, checkout.site) &&
         Objects.equals(this.serviceFee, checkout.serviceFee) &&
         Objects.equals(this.refundedAmount, checkout.refundedAmount) &&
         Objects.equals(this.remainingAmount, checkout.remainingAmount) &&
@@ -523,7 +549,7 @@ public class Checkout {
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkoutUuid, merchantOrderId, status, transactionRef, checkoutUrl, refundUrl, merchantExpiresAt, capturedAt, returnUrl, cancelUrl, amount, currency, serviceFee, refundedAmount, remainingAmount, merchantProcessorFee, merchantServiceFee, lastRefundAt);
+    return Objects.hash(checkoutUuid, merchantOrderId, status, transactionRef, checkoutUrl, refundUrl, merchantExpiresAt, capturedAt, returnUrl, cancelUrl, amount, currency, site, serviceFee, refundedAmount, remainingAmount, merchantProcessorFee, merchantServiceFee, lastRefundAt);
   }
 
   @Override
@@ -542,6 +568,7 @@ public class Checkout {
     sb.append("    cancelUrl: ").append(toIndentedString(cancelUrl)).append("\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    site: ").append(toIndentedString(site)).append("\n");
     sb.append("    serviceFee: ").append(toIndentedString(serviceFee)).append("\n");
     sb.append("    refundedAmount: ").append(toIndentedString(refundedAmount)).append("\n");
     sb.append("    remainingAmount: ").append(toIndentedString(remainingAmount)).append("\n");
@@ -566,10 +593,10 @@ public class Checkout {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("checkout_uuid", "merchant_order_id", "status", "transaction_ref", "checkout_url", "refund_url", "merchant_expires_at", "captured_at", "return_url", "cancel_url", "amount", "currency", "service_fee", "refunded_amount", "remaining_amount", "merchant_processor_fee", "merchant_service_fee", "last_refund_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("checkout_uuid", "merchant_order_id", "status", "transaction_ref", "checkout_url", "refund_url", "merchant_expires_at", "captured_at", "return_url", "cancel_url", "amount", "currency", "site", "service_fee", "refunded_amount", "remaining_amount", "merchant_processor_fee", "merchant_service_fee", "last_refund_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("checkout_uuid", "merchant_order_id", "status", "transaction_ref", "checkout_url", "refund_url", "merchant_expires_at", "captured_at", "return_url", "cancel_url", "amount", "currency", "service_fee", "refunded_amount", "remaining_amount", "merchant_processor_fee", "merchant_service_fee", "last_refund_at"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("checkout_uuid", "merchant_order_id", "status", "transaction_ref", "checkout_url", "refund_url", "merchant_expires_at", "captured_at", "return_url", "cancel_url", "amount", "currency", "site", "service_fee", "refunded_amount", "remaining_amount", "merchant_processor_fee", "merchant_service_fee", "last_refund_at"));
   }
 
   /**
@@ -626,6 +653,10 @@ public class Checkout {
       }
       if (!jsonObj.get("currency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      }
+      if (jsonObj.get("site") != null && !jsonObj.get("site").isJsonNull()) {
+      // validate the required field `site`
+      CheckoutSite.validateJsonElement(jsonObj.get("site"));
       }
       // validate the required field `service_fee`
       Fee.validateJsonElement(jsonObj.get("service_fee"));

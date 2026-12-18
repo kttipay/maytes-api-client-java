@@ -11,8 +11,11 @@ All URIs are relative to *http://localhost*
 | [**getHealth**](DefaultApi.md#getHealth) | **GET** /api/health | Health check |
 | [**getOAuthToken**](DefaultApi.md#getOAuthToken) | **POST** /oauth/token | Issue an access token |
 | [**getSettlement**](DefaultApi.md#getSettlement) | **GET** /api/merchant/v1/settlements/{uuid} | Get a settlement by UUID |
+| [**listCheckoutPayments**](DefaultApi.md#listCheckoutPayments) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/payments | List a checkout&#39;s payments |
+| [**listCheckoutRefunds**](DefaultApi.md#listCheckoutRefunds) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/refunds | List a checkout&#39;s refunds |
 | [**listSettlements**](DefaultApi.md#listSettlements) | **GET** /api/merchant/v1/settlements | List settlements for this merchant |
 | [**refundCheckout**](DefaultApi.md#refundCheckout) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/refund | Refund a captured checkout |
+| [**refundCheckoutPayment**](DefaultApi.md#refundCheckoutPayment) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds | Refund one payment of a checkout |
 
 
 <a id="cancelCheckout"></a>
@@ -481,6 +484,144 @@ public class Example {
 | **401** |  |  -  |
 | **404** |  |  -  |
 
+<a id="listCheckoutPayments"></a>
+# **listCheckoutPayments**
+> ListCheckoutPaymentsResponse listCheckoutPayments(checkoutUuid)
+
+List a checkout&#39;s payments
+
+Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+
+### Example
+```java
+// Import classes:
+import co.maytes.api.invoker.ApiClient;
+import co.maytes.api.invoker.ApiException;
+import co.maytes.api.invoker.Configuration;
+import co.maytes.api.invoker.auth.*;
+import co.maytes.api.invoker.models.*;
+import co.maytes.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("http://localhost");
+    
+    // Configure HTTP bearer authorization: bearer
+    HttpBearerAuth bearer = (HttpBearerAuth) defaultClient.getAuthentication("bearer");
+    bearer.setBearerToken("BEARER TOKEN");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String checkoutUuid = "checkoutUuid_example"; // String | 
+    try {
+      ListCheckoutPaymentsResponse result = apiInstance.listCheckoutPayments(checkoutUuid);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#listCheckoutPayments");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | **String**|  | |
+
+### Return type
+
+[**ListCheckoutPaymentsResponse**](ListCheckoutPaymentsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
+<a id="listCheckoutRefunds"></a>
+# **listCheckoutRefunds**
+> ListCheckoutRefundsResponse listCheckoutRefunds(checkoutUuid)
+
+List a checkout&#39;s refunds
+
+Every refund of the checkout, newest first, however it was started.
+
+### Example
+```java
+// Import classes:
+import co.maytes.api.invoker.ApiClient;
+import co.maytes.api.invoker.ApiException;
+import co.maytes.api.invoker.Configuration;
+import co.maytes.api.invoker.auth.*;
+import co.maytes.api.invoker.models.*;
+import co.maytes.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("http://localhost");
+    
+    // Configure HTTP bearer authorization: bearer
+    HttpBearerAuth bearer = (HttpBearerAuth) defaultClient.getAuthentication("bearer");
+    bearer.setBearerToken("BEARER TOKEN");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String checkoutUuid = "checkoutUuid_example"; // String | 
+    try {
+      ListCheckoutRefundsResponse result = apiInstance.listCheckoutRefunds(checkoutUuid);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#listCheckoutRefunds");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | **String**|  | |
+
+### Return type
+
+[**ListCheckoutRefundsResponse**](ListCheckoutRefundsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
 <a id="listSettlements"></a>
 # **listSettlements**
 > ListSettlementsResponse listSettlements(offset, limit, sortDir, sortBy, createdBefore, createdAfter, status)
@@ -632,4 +773,79 @@ null (empty response body)
 | **402** |  |  -  |
 | **404** |  |  -  |
 | **409** |  |  -  |
+
+<a id="refundCheckoutPayment"></a>
+# **refundCheckoutPayment**
+> RefundCheckoutPaymentResponse refundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest)
+
+Refund one payment of a checkout
+
+Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+
+### Example
+```java
+// Import classes:
+import co.maytes.api.invoker.ApiClient;
+import co.maytes.api.invoker.ApiException;
+import co.maytes.api.invoker.Configuration;
+import co.maytes.api.invoker.auth.*;
+import co.maytes.api.invoker.models.*;
+import co.maytes.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("http://localhost");
+    
+    // Configure HTTP bearer authorization: bearer
+    HttpBearerAuth bearer = (HttpBearerAuth) defaultClient.getAuthentication("bearer");
+    bearer.setBearerToken("BEARER TOKEN");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String checkoutUuid = "checkoutUuid_example"; // String | 
+    String paymentUuid = "paymentUuid_example"; // String | 
+    RefundCheckoutPaymentRequest refundCheckoutPaymentRequest = new RefundCheckoutPaymentRequest(); // RefundCheckoutPaymentRequest | 
+    try {
+      RefundCheckoutPaymentResponse result = apiInstance.refundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#refundCheckoutPayment");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **checkoutUuid** | **String**|  | |
+| **paymentUuid** | **String**|  | |
+| **refundCheckoutPaymentRequest** | [**RefundCheckoutPaymentRequest**](RefundCheckoutPaymentRequest.md)|  | |
+
+### Return type
+
+[**RefundCheckoutPaymentResponse**](RefundCheckoutPaymentResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+| **409** |  |  -  |
+| **422** |  |  -  |
 

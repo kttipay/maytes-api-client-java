@@ -19,6 +19,7 @@
 | Name | Value |
 |---- | -----|
 | API_CHECKOUTS_DISABLED | &quot;api_checkouts_disabled&quot; |
+| SITES_NOT_ENABLED | &quot;sites_not_enabled&quot; |
 
 
 

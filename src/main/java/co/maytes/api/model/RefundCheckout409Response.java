@@ -69,6 +69,8 @@ public class RefundCheckout409Response {
   public enum CodeEnum {
     NOT_REFUNDABLE("not_refundable"),
     
+    REFUND_IN_PROGRESS("refund_in_progress"),
+    
     PAYMENT_HAS_CHARGEBACK("payment_has_chargeback");
 
     private String value;

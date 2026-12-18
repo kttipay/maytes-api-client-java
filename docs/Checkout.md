@@ -19,6 +19,7 @@
 |**cancelUrl** | **String** |  |  |
 |**amount** | **Integer** |  |  |
 |**currency** | **String** |  |  |
+|**site** | [**CheckoutSite**](CheckoutSite.md) | The site this checkout is for, or null when it names none. |  |
 |**serviceFee** | [**Fee**](Fee.md) |  |  |
 |**refundedAmount** | **Integer** |  |  |
 |**remainingAmount** | **Integer** |  |  |

@@ -88,7 +88,7 @@ public class CreateRefundRequest {
   }
 
   /**
-   * Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+   * Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
    * @return merchantRefundRef
    */
   @javax.annotation.Nonnull

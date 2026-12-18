@@ -185,6 +185,11 @@ public class CreateCheckoutRequest {
   @javax.annotation.Nullable
   private AllocationModelEnum allocationModel;
 
+  public static final String SERIALIZED_NAME_SITE_REFERENCE = "site_reference";
+  @SerializedName(SERIALIZED_NAME_SITE_REFERENCE)
+  @javax.annotation.Nullable
+  private String siteReference;
+
   public static final String SERIALIZED_NAME_FRIENDS = "friends";
   @SerializedName(SERIALIZED_NAME_FRIENDS)
   @javax.annotation.Nullable
@@ -493,6 +498,25 @@ public class CreateCheckoutRequest {
   }
 
 
+  public CreateCheckoutRequest siteReference(@javax.annotation.Nullable String siteReference) {
+    this.siteReference = siteReference;
+    return this;
+  }
+
+  /**
+   * Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+   * @return siteReference
+   */
+  @javax.annotation.Nullable
+  public String getSiteReference() {
+    return siteReference;
+  }
+
+  public void setSiteReference(@javax.annotation.Nullable String siteReference) {
+    this.siteReference = siteReference;
+  }
+
+
   public CreateCheckoutRequest friends(@javax.annotation.Nullable CheckoutFriends friends) {
     this.friends = friends;
     return this;
@@ -536,6 +560,7 @@ public class CreateCheckoutRequest {
         Objects.equals(this.customerData, createCheckoutRequest.customerData) &&
         Objects.equals(this.metadata, createCheckoutRequest.metadata) &&
         Objects.equals(this.allocationModel, createCheckoutRequest.allocationModel) &&
+        Objects.equals(this.siteReference, createCheckoutRequest.siteReference) &&
         Objects.equals(this.friends, createCheckoutRequest.friends);
   }
 
@@ -545,7 +570,7 @@ public class CreateCheckoutRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(merchantOrderId, merchantExpiresAt, totalAmount, currency, returnUrl, cancelUrl, items, fees, discounts, tax, shippingAmount, customerData, metadata, allocationModel, friends);
+    return Objects.hash(merchantOrderId, merchantExpiresAt, totalAmount, currency, returnUrl, cancelUrl, items, fees, discounts, tax, shippingAmount, customerData, metadata, allocationModel, siteReference, friends);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -573,6 +598,7 @@ public class CreateCheckoutRequest {
     sb.append("    customerData: ").append(toIndentedString(customerData)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    allocationModel: ").append(toIndentedString(allocationModel)).append("\n");
+    sb.append("    siteReference: ").append(toIndentedString(siteReference)).append("\n");
     sb.append("    friends: ").append(toIndentedString(friends)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -592,7 +618,7 @@ public class CreateCheckoutRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("merchant_order_id", "merchant_expires_at", "total_amount", "currency", "return_url", "cancel_url", "items", "fees", "discounts", "tax", "shipping_amount", "customer_data", "metadata", "allocation_model", "friends"));
+    openapiFields = new HashSet<String>(Arrays.asList("merchant_order_id", "merchant_expires_at", "total_amount", "currency", "return_url", "cancel_url", "items", "fees", "discounts", "tax", "shipping_amount", "customer_data", "metadata", "allocation_model", "site_reference", "friends"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("total_amount", "currency", "return_url", "cancel_url", "items"));
@@ -690,6 +716,9 @@ public class CreateCheckoutRequest {
       // validate the optional field `allocation_model`
       if (jsonObj.get("allocation_model") != null && !jsonObj.get("allocation_model").isJsonNull()) {
         AllocationModelEnum.validateJsonElement(jsonObj.get("allocation_model"));
+      }
+      if ((jsonObj.get("site_reference") != null && !jsonObj.get("site_reference").isJsonNull()) && !jsonObj.get("site_reference").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `site_reference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("site_reference").toString()));
       }
       // validate the optional field `friends`
       if (jsonObj.get("friends") != null && !jsonObj.get("friends").isJsonNull()) {

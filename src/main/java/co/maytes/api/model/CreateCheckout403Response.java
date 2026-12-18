@@ -67,7 +67,9 @@ public class CreateCheckout403Response {
    */
   @JsonAdapter(CodeEnum.Adapter.class)
   public enum CodeEnum {
-    API_CHECKOUTS_DISABLED("api_checkouts_disabled");
+    API_CHECKOUTS_DISABLED("api_checkouts_disabled"),
+    
+    SITES_NOT_ENABLED("sites_not_enabled");
 
     private String value;
 

@@ -13,6 +13,7 @@
 
 package co.maytes.api.model;
 
+import co.maytes.api.model.CheckoutSite;
 import co.maytes.api.model.Fee;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -133,6 +134,14 @@ public class CheckoutTest {
     @Test
     public void currencyTest() {
         // TODO: test currency
+    }
+
+    /**
+     * Test the property 'site'
+     */
+    @Test
+    public void siteTest() {
+        // TODO: test site
     }
 
     /**

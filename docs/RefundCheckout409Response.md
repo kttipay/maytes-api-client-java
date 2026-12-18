@@ -19,6 +19,7 @@
 | Name | Value |
 |---- | -----|
 | NOT_REFUNDABLE | &quot;not_refundable&quot; |
+| REFUND_IN_PROGRESS | &quot;refund_in_progress&quot; |
 | PAYMENT_HAS_CHARGEBACK | &quot;payment_has_chargeback&quot; |
 
 

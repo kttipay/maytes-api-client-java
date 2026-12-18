@@ -33,11 +33,17 @@ import co.maytes.api.model.GetCheckout422Response;
 import co.maytes.api.model.GetCheckoutResponse;
 import co.maytes.api.model.GetSettlementResponse;
 import co.maytes.api.model.HealthResponse;
+import co.maytes.api.model.ListCheckoutPaymentsResponse;
+import co.maytes.api.model.ListCheckoutRefundsResponse;
 import co.maytes.api.model.ListSettlementsResponse;
 import co.maytes.api.model.OAuthTokenRequest;
 import co.maytes.api.model.OAuthTokenResponse;
 import co.maytes.api.model.RefundCheckout402Response;
 import co.maytes.api.model.RefundCheckout409Response;
+import co.maytes.api.model.RefundCheckoutPayment404Response;
+import co.maytes.api.model.RefundCheckoutPayment422Response;
+import co.maytes.api.model.RefundCheckoutPaymentRequest;
+import co.maytes.api.model.RefundCheckoutPaymentResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -141,6 +147,34 @@ public class DefaultApiTest {
     }
 
     /**
+     * List a checkout&#39;s payments
+     *
+     * Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listCheckoutPaymentsTest() throws ApiException {
+        String checkoutUuid = null;
+        ListCheckoutPaymentsResponse response = api.listCheckoutPayments(checkoutUuid);
+        // TODO: test validations
+    }
+
+    /**
+     * List a checkout&#39;s refunds
+     *
+     * Every refund of the checkout, newest first, however it was started.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listCheckoutRefundsTest() throws ApiException {
+        String checkoutUuid = null;
+        ListCheckoutRefundsResponse response = api.listCheckoutRefunds(checkoutUuid);
+        // TODO: test validations
+    }
+
+    /**
      * List settlements for this merchant
      *
      * Returns settlements for the authenticated merchant. Default sort: created_at ASC.
@@ -172,6 +206,22 @@ public class DefaultApiTest {
         String checkoutUuid = null;
         CreateRefundRequest createRefundRequest = null;
         api.refundCheckout(checkoutUuid, createRefundRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Refund one payment of a checkout
+     *
+     * Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void refundCheckoutPaymentTest() throws ApiException {
+        String checkoutUuid = null;
+        String paymentUuid = null;
+        RefundCheckoutPaymentRequest refundCheckoutPaymentRequest = null;
+        RefundCheckoutPaymentResponse response = api.refundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
         // TODO: test validations
     }
 

@@ -128,6 +128,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutFriend.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutFriendItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutFriends.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutPayment.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutPaymentMethod.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutPaymentPayer.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutPaymentRefund.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutRefund.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutRefundInitiatedBy.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutRefundPayment.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CheckoutSite.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CreateCheckout401Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CreateCheckout403Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.CreateCheckout409Response.CustomTypeAdapterFactory());
@@ -149,6 +157,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.GetSettlementResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.HealthResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.LineItem.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.ListCheckoutPaymentsResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.ListCheckoutRefundsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.ListSettlementsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.OAuthTokenRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.OAuthTokenResponse.CustomTypeAdapterFactory());
@@ -157,6 +167,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.PhysicalGoodsLineItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckout402Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckout409Response.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckoutPayment404Response.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckoutPayment422Response.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckoutPaymentRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.RefundCheckoutPaymentResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.ServiceCustomData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.ServiceLineItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new co.maytes.api.model.Settlement.CustomTypeAdapterFactory());

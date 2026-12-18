@@ -75,6 +75,12 @@ public class CreateCheckout422Response {
     
     INVALID_AMOUNT_ARITHMETIC("invalid_amount_arithmetic"),
     
+    SITE_NOT_FOUND("site_not_found"),
+    
+    SITE_ARCHIVED("site_archived"),
+    
+    SITE_REQUIRED("site_required"),
+    
     CURRENCY_NOT_SUPPORTED("currency_not_supported"),
     
     MERCHANT_CURRENCY_MISMATCH("merchant_currency_mismatch"),
